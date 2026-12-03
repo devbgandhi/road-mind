@@ -1,0 +1,36 @@
+# LSTM: learns time patterns, but each sensor is modelled independently (no graph).
+model:
+  name: lstm
+  params:
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.1
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  seq_len: 12
+  horizon: 12
+  train_ratio: 0.7
+  val_ratio: 0.1
+
+train:
+  batch_size: 64
+  epochs: 50
+  lr: 0.001
+  weight_decay: 0.0
+  grad_clip: 5.0
+  patience: 8        # early stopping: stop after 8 epochs with no val-MAE improvement
+  seed: 42
+  device: auto
+
+eval:
+  horizons: [3, 6, 12]
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: metr-la
+
+output:
+  models_dir: models
+  results_dir: results

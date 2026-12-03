@@ -1,0 +1,29 @@
+# Historical-average baseline: no training, just a lookup table built from train data.
+model:
+  name: baseline
+  params: {}
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  seq_len: 12        # 12 x 5 min = 1 hour of history
+  horizon: 12        # predict the next 12 steps (1 hour)
+  train_ratio: 0.7
+  val_ratio: 0.1
+
+train:
+  batch_size: 64
+  epochs: 0          # nothing to learn by gradient descent
+  seed: 42
+  device: auto
+
+eval:
+  horizons: [3, 6, 12]   # steps -> 15, 30, 60 minutes
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: metr-la
+
+output:
+  models_dir: models
+  results_dir: results

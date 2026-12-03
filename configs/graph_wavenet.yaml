@@ -1,0 +1,44 @@
+# Graph WaveNet (Wu et al., IJCAI 2019). Hyperparameters follow the paper's defaults.
+model:
+  name: graph_wavenet
+  params:
+    residual_channels: 32
+    dilation_channels: 32
+    skip_channels: 256
+    end_channels: 512
+    blocks: 4
+    layers_per_block: 2      # dilations 1,2 per block -> receptive field 13 steps
+    kernel_size: 2
+    dropout: 0.3
+    adaptive_embed_dim: 10   # size of node embeddings used to learn the adaptive adjacency
+    use_road_graph: true     # use the given (distance-based) road graph
+    use_adaptive_adj: true   # also learn a hidden graph from data
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  seq_len: 12
+  horizon: 12
+  train_ratio: 0.7
+  val_ratio: 0.1
+
+train:
+  batch_size: 64
+  epochs: 100
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 5.0
+  patience: 15
+  seed: 42
+  device: auto
+
+eval:
+  horizons: [3, 6, 12]
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: metr-la
+
+output:
+  models_dir: models
+  results_dir: results
