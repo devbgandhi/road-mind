@@ -17,7 +17,8 @@ mlartifacts/
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
+.venv
+.venv.nosync/
 venv/
 .pytest_cache/
 .ruff_cache/
