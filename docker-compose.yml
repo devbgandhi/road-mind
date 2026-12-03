@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    image: traffic-forecast
+    ports: ["8000:8000"]
+    volumes: &artifacts
+      - ./models:/app/models:ro
+      - ./data/processed:/app/data/processed:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      start_period: 30s
+
+  dashboard:
+    image: traffic-forecast
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      TRAFFIC_API_URL: http://api:8000
+    ports: ["8501:8501"]
+    volumes: *artifacts
+    depends_on:
+      api:
+        condition: service_healthy

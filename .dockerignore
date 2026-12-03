@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!src
+!api
+!dashboard
+**/__pycache__
+**/*.egg-info
+**/.DS_Store

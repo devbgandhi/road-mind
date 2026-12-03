@@ -1,0 +1,15 @@
+# Pinned dependencies for the Docker image (API + dashboard). Training uses pyproject.toml.
+# The CPU-only PyTorch build is several GB smaller than the default GPU build on Linux.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+numpy==2.5.5
+pandas==3.1.2
+h5py==3.16.0
+PyYAML==6.0.4
+requests==2.34.2
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+streamlit==1.68.0
+pydeck==0.9.3
+altair==6.3.0
