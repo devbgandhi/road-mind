@@ -1,0 +1,32 @@
+# Data, models, experiment tracking (never commit these)
+/data/
+/models/
+/mlruns/
+mlflow.db
+mlartifacts/
+*.pt
+*.npz
+*.h5
+*.pkl
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks / OS
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.DS_Store
+
+# Logs and smoke-test metrics (not real results)
+/logs/
+results/metrics/*_smoke.json
